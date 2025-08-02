@@ -54,7 +54,13 @@ namespace PointsBet_Backend_Online_Code_Test
                 return string.Empty;
             }
 
-            return string.Join(",", items.Select(item => $"{quote}{item}{quote}"));
+            // return string.Join(",", items.Select(item => $"{quote}{item}{quote}"));
+
+            // After reviewed the code I wrote in first comment, I believed the code can be divided into two variables in order to improve the readability.
+            var quotedItems = items.Select(items => $"{quote}{items}{quote}");
+            var joinedItems = string.Join(",", quotedItems);
+
+            return joinedItems;
         }
     }
 }
